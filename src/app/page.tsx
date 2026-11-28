@@ -1,5 +1,7 @@
 import { HeroSection } from '@/features/hero';
 import { AboutSection } from '@/features/about';
+import { SkillsSection } from '@/features/skills';
+import { ExperienceSection } from '@/features/experience';
 
 export default function Home() {
     return (
@@ -9,6 +11,8 @@ export default function Home() {
         >
             <HeroSection />
             <AboutSection />
+            <SkillsSection />
+            <ExperienceSection />
         </main>
     );
 }
