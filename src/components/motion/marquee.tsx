@@ -33,13 +33,13 @@ export interface MarqueeProps {
  * Loops its content, pauses on hover or keyboard focus, and becomes scrollable
  * instead of animated when reduced motion is requested.
  */
-export function Marquee({
+export const Marquee = ({
     children,
     label,
     direction = 'left',
     duration = 24,
     className,
-}: MarqueeProps) {
+}: MarqueeProps) => {
     const reduceMotion = useReducedMotionPreference();
     const motionEnabled = useIsHydrated() && !reduceMotion;
     const [isHovered, setIsHovered] = useState(false);
@@ -124,4 +124,4 @@ export function Marquee({
             </motion.div>
         </div>
     );
-}
+};;

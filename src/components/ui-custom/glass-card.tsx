@@ -13,6 +13,7 @@ export interface GlassCardProps {
     blurOnScroll?: boolean;
     scrolled?: boolean;
     className?: string;
+    style?: React.CSSProperties;
     children?: ReactNode;
 }
 
@@ -25,6 +26,7 @@ export function GlassCard({
     blurOnScroll = false,
     scrolled = false,
     className,
+    style,
     children,
 }: GlassCardProps) {
     const reduceMotion = useReducedMotionPreference();
@@ -45,6 +47,7 @@ export function GlassCard({
             }
             transition={{ duration: 0.18, ease: 'easeOut' }}
             data-scrolled={scrolled}
+            style={style}
             className={cn(
                 'rounded-xl border border-black/5 bg-white/60 shadow-lg shadow-black/5 backdrop-blur-xl',
                 'supports-[backdrop-filter]:bg-white/55',

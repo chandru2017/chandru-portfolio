@@ -13,7 +13,7 @@ export interface SmoothScrollProviderProps {
 /**
  * Enables Lenis smooth scrolling unless the user prefers reduced motion.
  */
-export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
+export const SmoothScrollProvider = ({ children }: SmoothScrollProviderProps) => {
     const reduceMotion = useReducedMotionPreference();
 
     useEffect(() => {
@@ -30,4 +30,4 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     }, [reduceMotion]);
 
     return <>{children}</>;
-}
+};

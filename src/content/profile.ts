@@ -1,5 +1,8 @@
 export const profile = {
-  name: 'Chandrasekaran A',
+  name: 'Chandra',
+  fullName: 'Chandrasekaran',
+  firstName: 'Chandra',
+  lastName: 'Sekaran',
   role: 'Senior Frontend Engineer',
   headline: 'Senior Frontend Engineer & Frontend Lead',
   tagline: '11+ years of frontend development | 6+ years React & Next.js',
@@ -8,7 +11,7 @@ export const profile = {
   email: 'chandramsc4@gmail.com',
   phone: '+91-9524775844',
   summary:
-    'Senior Frontend Engineer with 11+ years of software development experience, including 6+ years of hands-on React.js experience. Skilled in React.js, Next.js, TypeScript, JavaScript (ES6+), Redux Toolkit, TanStack Query, GraphQL, Apollo Client, frontend architecture, reusable component libraries, SSR/SSG, and REST API integration. Experienced in frontend testing using Vitest and React Testing Library, Technical SEO, WCAG accessibility, and Core Web Vitals optimization. Proven ability to build scalable web applications and lead frontend delivery in Agile teams.',
+'11+ years frontend development · 6+ years React & Next.js · Building scalable apps and leading UI teams',
   social: {
     linkedin: 'https://www.linkedin.com/in/chandrasekaran-a-144517141',
     // TODO: resume says "chandru2017 (chandru17.project)". Confirm the correct GitHub username.
@@ -24,3 +27,5 @@ export const profile = {
 } as const;
 
 export type Profile = typeof profile;
+
+

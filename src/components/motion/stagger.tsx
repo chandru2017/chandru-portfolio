@@ -31,7 +31,7 @@ export interface StaggerProps {
 /**
  * Reveals each child in order as the group enters the viewport.
  */
-export function Stagger({
+export const Stagger = ({
     children,
     staggerDelay = 0.08,
     delay = 0,
@@ -40,7 +40,7 @@ export function Stagger({
     once = true,
     className,
     itemClassName,
-}: StaggerProps) {
+}: StaggerProps) => {
     const ref = useRef<HTMLDivElement>(null);
     const isInView = useInView(ref, { once, amount: 0.1 });
     const reduceMotion = useReducedMotionPreference();
@@ -70,4 +70,4 @@ export function Stagger({
             })}
         </div>
     );
-}
+};;

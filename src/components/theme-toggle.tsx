@@ -9,7 +9,7 @@ import { useReducedMotionPreference } from '@/hooks/use-reduced-motion-preferenc
 /**
  * Accessible animated theme control.
  */
-export function ThemeToggle() {
+export const ThemeToggle = () => {
     const { resolvedTheme, setTheme } = useTheme();
     const reduceMotion = useReducedMotionPreference();
     const mounted = useSyncExternalStore(
@@ -43,4 +43,4 @@ export function ThemeToggle() {
             </motion.span>
         </button>
     );
-}
+};

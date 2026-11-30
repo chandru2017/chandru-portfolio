@@ -35,7 +35,7 @@ export interface TextRevealProps {
 /**
  * Reveals words or explicit lines through a clipped vertical mask.
  */
-export function TextReveal({
+export const TextReveal = ({
     text,
     mode = 'word',
     as = 'p',
@@ -43,7 +43,7 @@ export function TextReveal({
     duration = 0.45,
     delay = 0,
     className,
-}: TextRevealProps) {
+}: TextRevealProps) => {
     const reduceMotion = useReducedMotionPreference();
     const motionEnabled = useIsHydrated() && !reduceMotion;
     const Tag = as;
@@ -102,4 +102,4 @@ export function TextReveal({
                       ))}
         </Tag>
     );
-}
+};;

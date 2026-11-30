@@ -24,12 +24,12 @@ export interface MagneticProps {
 /**
  * Adds a restrained pointer-following transform; touch and reduced motion stay static.
  */
-export function Magnetic({
+export const Magnetic = ({
     children,
     strength = 0.18,
     maxDistance = 12,
     className,
-}: MagneticProps) {
+}: MagneticProps) => {
     const ref = useRef<HTMLDivElement>(null);
     const reduceMotion = useReducedMotionPreference();
     const x = useMotionValue(0);
@@ -73,4 +73,4 @@ export function Magnetic({
             {children}
         </motion.div>
     );
-}
+};

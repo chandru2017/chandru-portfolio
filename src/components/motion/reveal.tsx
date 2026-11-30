@@ -39,7 +39,7 @@ const directionOffset: Record<RevealDirection, 'x' | 'y'> = {
 /**
  * Fades and translates content into place when it enters the viewport.
  */
-export function Reveal({
+export const Reveal = ({
     children,
     direction = 'up',
     distance = 20,
@@ -47,7 +47,7 @@ export function Reveal({
     delay = 0,
     once = true,
     className,
-}: RevealProps) {
+}: RevealProps) => {
     const ref = useRef<HTMLDivElement>(null);
     const isInView = useInView(ref, { once, amount: 0.15 });
     const reduceMotion = useReducedMotionPreference();
@@ -72,4 +72,4 @@ export function Reveal({
             {children}
         </motion.div>
     );
-}
+};;;

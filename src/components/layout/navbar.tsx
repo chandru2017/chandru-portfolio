@@ -71,7 +71,7 @@ export function Navbar() {
     };
 
     return (
-        <header className="sticky top-3 z-50 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header className="fixed inset-0 pt-4 z-50 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <GlassCard
                 as="nav"
                 aria-label="Main navigation"
@@ -85,7 +85,8 @@ export function Navbar() {
                     className="inline-flex min-w-0 items-center gap-2 font-semibold tracking-tight text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                     <Code2 aria-hidden="true" className="size-5 shrink-0 text-primary" />
-                    <span className="truncate">{profile.name}</span>
+                    <span className="truncate">{profile.firstName}</span>
+                    <span className="text-cyan-400 drop-shadow-lg">{profile.lastName}</span>
                 </a>
 
                 <div className="hidden items-center gap-1 lg:flex">
@@ -139,7 +140,7 @@ export function Navbar() {
                         >
                             <GlassCard className="h-full rounded-none border-0 bg-background/90 p-6 pt-16 shadow-none supports-[backdrop-filter]:bg-background/70 dark:bg-background/90 dark:shadow-none">
                                 <SheetHeader className="px-0">
-                                    <SheetTitle className="text-xl">{profile.name}</SheetTitle>
+                                    <SheetTitle className="text-xl">{profile.fullName}</SheetTitle>
                                     <SheetDescription>
                                         {profile.role}
                                     </SheetDescription>

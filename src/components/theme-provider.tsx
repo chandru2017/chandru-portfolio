@@ -8,7 +8,7 @@ type ThemeProviderProps = ComponentProps<typeof NextThemesProvider>;
 /**
  * Provides theme state and the class-based shadcn dark variant.
  */
-export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
+export const ThemeProvider = ({ children, ...props }: ThemeProviderProps) => {
     return (
         <NextThemesProvider
             attribute="class"
@@ -20,4 +20,4 @@ export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
             {children}
         </NextThemesProvider>
     );
-}
+};
