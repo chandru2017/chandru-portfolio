@@ -120,8 +120,7 @@ export function ProjectsSection() {
                 </div>
 
                 <Stagger className="mt-10 grid gap-6 md:grid-cols-2" staggerDelay={0.1}>
-                    <AnimatePresence mode="wait">
-                        {featuredProjects.map((project) => (
+                    <AnimatePresence mode={"exit" as "wait" | "sync" | "popLayout" | undefined}>{featuredProjects.map((project) => (
                             <ProjectCard
                                 key={project.slug}
                                 project={project}
@@ -138,8 +137,7 @@ export function ProjectsSection() {
                             </p>
                         </Reveal>
                         <Stagger className="mt-6 grid gap-6 md:grid-cols-2" staggerDelay={0.1}>
-                            <AnimatePresence mode="wait">
-                                {otherProjects.map((project) => (
+                            <AnimatePresence mode={"exit" as "wait" | "sync" | "popLayout" | undefined}>{otherProjects.map((project) => (
                                     <ProjectCard
                                         key={project.slug}
                                         project={project}
