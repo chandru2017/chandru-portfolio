@@ -11,10 +11,10 @@ interface BannerWithOrbitingIconsProps {
 
 export const BannerWithOrbitingIcons = ({ reduceMotion }: BannerWithOrbitingIconsProps) => {
     return (
-        <div className="absolute -bottom-8 -right-8 w-full max-w-sm sm:max-w-md lg:max-w-lg">
+        <div className="absolute -right-8 -bottom-8 w-full max-w-sm sm:max-w-md lg:max-w-lg">
             <div className="relative aspect-[740/940] max-h-[52vh] w-full sm:max-h-[58vh] lg:max-h-[82vh]">
                 <Image
-                    src="/chandru-banner-img-2.png"
+                    src="/person/chandru-banner-img-2.png"
                     alt={`Portrait of ${profile.name}`}
                     fill
                     priority
