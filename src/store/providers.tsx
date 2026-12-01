@@ -8,8 +8,8 @@ export interface ProvidersProps {
     children: ReactNode;
 }
 
-export function Providers({ children }: ProvidersProps) {
+export const Providers = ({ children }: ProvidersProps) => {
     const [store] = useState<AppStore>(makeStore);
 
     return <Provider store={store}>{children}</Provider>;
-}
+};
