@@ -57,6 +57,7 @@
     --popover-foreground: oklch(0.18 0.025 264);
     --primary: oklch(0.56 0.22 285);
     --primary-foreground: oklch(0.985 0 0);
+    --primary-rgb: 139, 92, 246;
     --secondary: oklch(0.95 0.015 264);
     --secondary-foreground: oklch(0.22 0.025 264);
     --muted: oklch(0.95 0.012 264);
@@ -92,6 +93,7 @@
     --popover-foreground: oklch(0.985 0.006 264);
     --primary: oklch(0.68 0.21 285);
     --primary-foreground: oklch(0.985 0 0);
+    --primary-rgb: 139, 92, 246;
     --secondary: oklch(0.29 0.03 270);
     --secondary-foreground: oklch(0.985 0.006 264);
     --muted: oklch(0.29 0.025 270);

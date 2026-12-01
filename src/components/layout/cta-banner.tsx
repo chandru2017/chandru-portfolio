@@ -9,7 +9,7 @@ import { setSchedulerOpen } from '@/store/ui-slice';
 // Pre-compute mailto href to avoid hydration mismatch
 const MAILTO_HREF = `mailto:chandramsc4@gmail.com?subject=${encodeURIComponent('Interview Request')}&body=${encodeURIComponent("Hi Chandrasekaran,\n\nI'd like to schedule an interview.")}`;
 
-export function CtaBanner() {
+export const CtaBanner = () => {
     const dispatch = useAppDispatch();
 
     const handleOpenScheduler = () => {
@@ -107,4 +107,4 @@ export function CtaBanner() {
             </div>
         </section>
     );
-}
+};

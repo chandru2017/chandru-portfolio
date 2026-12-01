@@ -7,19 +7,19 @@ const socialLinks = [
     { label: 'LinkedIn', href: profile.social.linkedin, Icon: BriefcaseBusiness },
 ] as const;
 
-export function Footer() {
+export const Footer = () => {
     return (
-        <footer className="border-t border-border/70 bg-background/50 pb-24 pt-10 md:pb-10">
+        <footer className="border-border/70 bg-background/50 border-t pt-10 pb-24 md:pb-10">
             <Container>
                 <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
                     <div className="max-w-sm">
                         <a
                             href="#main-content"
-                            className="font-semibold tracking-tight text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                            className="text-foreground focus-visible:ring-ring font-semibold tracking-tight focus-visible:ring-2 focus-visible:outline-none"
                         >
                             {profile.name}
                         </a>
-                        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                        <p className="text-muted-foreground mt-2 text-sm leading-6">
                             {profile.role} · {profile.location}
                         </p>
                     </div>
@@ -29,7 +29,7 @@ export function Footer() {
                             <a
                                 key={link.id}
                                 href={link.href}
-                                className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                className="text-muted-foreground hover:text-foreground focus-visible:ring-ring text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
                             >
                                 {link.label}
                             </a>
@@ -37,10 +37,10 @@ export function Footer() {
                     </nav>
                 </div>
 
-                <div className="mt-8 flex flex-col gap-4 border-t border-border/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="border-border/70 mt-8 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
                     <a
                         href={`mailto:${profile.email}`}
-                        className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                        className="text-muted-foreground hover:text-primary focus-visible:ring-ring inline-flex w-fit items-center gap-2 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
                     >
                         <Mail aria-hidden="true" className="size-4" />
                         {profile.email}
@@ -53,7 +53,7 @@ export function Footer() {
                                 target="_blank"
                                 rel="noreferrer"
                                 aria-label={label}
-                                className="grid size-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring grid size-10 place-items-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
                             >
                                 <Icon aria-hidden="true" className="size-4" />
                             </a>
@@ -63,4 +63,4 @@ export function Footer() {
             </Container>
         </footer>
     );
-}
+};

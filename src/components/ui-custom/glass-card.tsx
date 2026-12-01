@@ -20,7 +20,7 @@ export interface GlassCardProps {
 /**
  * Reusable glass surface with a consistent theme-aware fallback.
  */
-export function GlassCard({
+export const GlassCard = ({
     as = 'div',
     hoverable = false,
     blurOnScroll = false,
@@ -28,7 +28,7 @@ export function GlassCard({
     className,
     style,
     children,
-}: GlassCardProps) {
+}: GlassCardProps) => {
     const reduceMotion = useReducedMotionPreference();
     const componentMap = {
         div: motion.div,
@@ -40,11 +40,7 @@ export function GlassCard({
 
     return (
         <Component
-            whileHover={
-                hoverable && !reduceMotion
-                    ? { y: -3 }
-                    : undefined
-            }
+            whileHover={hoverable && !reduceMotion ? { y: -3 } : undefined}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             data-scrolled={scrolled}
             style={style}
@@ -60,4 +56,4 @@ export function GlassCard({
             {children}
         </Component>
     );
-}
+};

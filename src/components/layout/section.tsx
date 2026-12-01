@@ -6,15 +6,10 @@ export interface SectionProps extends Omit<ComponentProps<'section'>, 'id'> {
     children: ReactNode;
 }
 
-export function Section({ id, children, className, ...props }: SectionProps) {
+export const Section = ({ id, children, className, ...props }: SectionProps) => {
     return (
-        <section
-            id={id}
-            data-section={id}
-            className={cn('scroll-mt-28', className)}
-            {...props}
-        >
+        <section id={id} data-section={id} className={cn('scroll-mt-28', className)} {...props}>
             {children}
         </section>
     );
-}
+};

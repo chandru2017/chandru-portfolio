@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 
 const siteUrl = 'https://chandrasekaran.dev';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+const sitemap = (): MetadataRoute.Sitemap => {
     return [
         {
             url: siteUrl,
@@ -11,4 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 1,
         },
     ];
-}
+};
+
+export default sitemap;

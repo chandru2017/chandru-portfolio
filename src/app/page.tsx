@@ -4,7 +4,7 @@ import { HeroSection } from '@/features/hero';
 import { AboutSection } from '@/features/about';
 import { BelowFoldSections } from './below-fold-sections';
 
-export default function Home() {
+const Home = () => {
     return (
         <main id="main-content" className="flex w-full flex-1 flex-col">
             <HeroSection />
@@ -12,4 +12,6 @@ export default function Home() {
             <BelowFoldSections />
         </main>
     );
-}
+};
+
+export default Home;

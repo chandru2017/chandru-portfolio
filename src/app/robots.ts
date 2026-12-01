@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 
 const siteUrl = 'https://chandrasekaran.dev';
 
-export default function robots(): MetadataRoute.Robots {
+const robots = (): MetadataRoute.Robots => {
     return {
         rules: {
             userAgent: '*',
@@ -10,4 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         },
         sitemap: `${siteUrl}/sitemap.xml`,
     };
-}
+};
+
+export default robots;

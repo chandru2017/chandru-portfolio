@@ -85,7 +85,7 @@ export const Navbar = () => {
                             className={cn(
                                 'focus-visible:ring-ring rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
                                 activeSection === link.id
-                                    ? 'bg-primary/10 text-primary'
+                                    ? 'bg-primary/10 text-white'
                                     : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                             )}
                         >
