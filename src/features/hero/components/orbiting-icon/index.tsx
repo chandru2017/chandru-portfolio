@@ -30,13 +30,13 @@ export const OrbitingIcon = ({ name, icon, className, orbitSize, index, reduceMo
     const glowColor = getGlowColor(className);
 
     // Center offset - positions orbit around the person on the right side
-    const centerX = 40; // shift orbit center right to align with person
-    const centerY = -20; // shift orbit center up slightly
+    const centerX = 270; // shift orbit center right to align with person
+    const centerY = 100; // shift orbit center up slightly
 
     // Calculate final position based on angle and orbit size
     // orbitSize is a percentage (e.g., 78, 96, 114) - convert to viewport-relative units
     const angle = INITIAL_ANGLES[index];
-    const radius = orbitSize / 100; // Convert to 0-1 scale
+    const radius = orbitSize / 50; // Convert to 0-1 scale
     const angleRad = (angle * Math.PI) / 180;
     const finalX = centerX + Math.cos(angleRad) * radius * 100; // percentage
     const finalY = centerY + Math.sin(angleRad) * radius * 100; // percentage
@@ -48,8 +48,8 @@ export const OrbitingIcon = ({ name, icon, className, orbitSize, index, reduceMo
     return (
         <motion.div
             className={cn(
-                'absolute inset-0 flex items-center justify-center pointer-events-none',
-                'flex size-14 items-center justify-center rounded-2xl border bg-black/40 backdrop-blur-xl shadow-2xl',
+                'pointer-events-none absolute inset-0 flex items-center justify-center',
+                'flex size-14 items-center justify-center rounded-2xl border bg-black/40 shadow-2xl backdrop-blur-xl',
                 className,
             )}
             initial={shouldReduce ? undefined : { opacity: 0, scale: 0.3, x: 0, y: 0 }}
@@ -57,12 +57,12 @@ export const OrbitingIcon = ({ name, icon, className, orbitSize, index, reduceMo
                 opacity: 1,
                 scale: 1,
                 x: finalX,
-                y: finalY
+                y: finalY,
             }}
             transition={{
                 duration: entranceDuration,
                 delay: entranceDelay,
-                ease: 'easeOut'
+                ease: 'easeOut',
             }}
             style={{
                 boxShadow: `

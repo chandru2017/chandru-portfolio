@@ -1,5 +1,20 @@
-globalPackagesConfig: true
+globalPackagesConfig:
+  permissions:
+    '@parcel/watcher':
+      build: true
+    '@swc/core':
+      build: true
+    esbuild:
+      build: true
+    keytar:
+      build: true
+    omniroute:
+      build: true
+    onnxruntime-node:
+      build: true
+    protobufjs:
+      build: true
 
 allowBuilds:
-    sharp: false
-    unrs-resolver: false
+  sharp: false
+  unrs-resolver: false
