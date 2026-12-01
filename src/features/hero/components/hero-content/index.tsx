@@ -1,15 +1,17 @@
 'use client';
 
-import { ArrowUpRight, BriefcaseBusiness, Download, GitBranch, MapPin } from 'lucide-react';
+import { ArrowUpRight, Download, MapPin } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { TextReveal } from '@/components/motion/text-reveal';
 import { Magnetic } from '@/components/motion/magnetic';
+import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
+import { Icon } from '@iconify/react';
 import { profile } from '@/content';
 import { scheduleInterviewHref } from '@/lib/contact';
 
 const socialLinks = [
-    { label: 'GitHub', href: profile.social.github, Icon: GitBranch },
-    { label: 'LinkedIn', href: profile.social.linkedin, Icon: BriefcaseBusiness },
+    { label: 'GitHub', href: profile.social.github, icon: 'mdi:github' },
+    { label: 'LinkedIn', href: profile.social.linkedin, icon: 'mdi:linkedin' },
 ] as const;
 
 export const HeroContent = () => {
@@ -44,9 +46,7 @@ export const HeroContent = () => {
                 className="mt-3 text-lg font-semibold text-cyan-300 drop-shadow lg:text-xl"
             />
 
-            <p className="mt-5 max-w-xl text-base leading-7 text-slate-200 sm:text-lg">
-                {profile.summary}
-            </p>
+            <p className="mt-5 max-w-xl text-base leading-7 text-slate-200 sm:text-lg">{profile.summary}</p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Magnetic>
@@ -69,17 +69,23 @@ export const HeroContent = () => {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-                {socialLinks.map(({ label, href, Icon }) => (
-                    <a
-                        key={label}
-                        href={href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={label}
-                        className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
-                    >
-                        <Icon aria-hidden="true" className="size-5" />
-                    </a>
+                {socialLinks.map(({ label, href, icon }) => (
+                    <Tooltip key={label}>
+                        <TooltipTrigger>
+                            <a
+                                href={href}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label={label}
+                                className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
+                            >
+                                <Icon icon={icon} aria-hidden="true" className="size-5" />
+                            </a>
+                        </TooltipTrigger>
+                        <TooltipContent side="top" sideOffset={6}>
+                            {label}
+                        </TooltipContent>
+                    </Tooltip>
                 ))}
                 <span className="ml-1 inline-flex items-center gap-1.5 text-sm font-medium text-slate-200">
                     <MapPin aria-hidden="true" className="size-4" />

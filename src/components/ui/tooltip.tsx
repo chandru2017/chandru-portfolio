@@ -7,8 +7,14 @@ const TooltipProvider = ({ delay = 0, ...props }: TooltipPrimitive.Provider.Prop
     return <TooltipPrimitive.Provider data-slot="tooltip-provider" delay={delay} {...props} />;
 };
 
-const Tooltip = ({ ...props }: TooltipPrimitive.Root.Props) => {
-    return <TooltipPrimitive.Root data-slot="tooltip" {...props} />;
+const Tooltip = ({ children, ...props }: TooltipPrimitive.Root.Props) => {
+    return (
+        <TooltipProvider delay={150}>
+            <TooltipPrimitive.Root data-slot="tooltip" {...props}>
+                {children}
+            </TooltipPrimitive.Root>
+        </TooltipProvider>
+    );
 };
 
 const TooltipTrigger = ({ ...props }: TooltipPrimitive.Trigger.Props) => {

@@ -57,7 +57,7 @@ export const Navbar = () => {
     };
 
     return (
-        <header className="fixed inset-0 z-50 mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+        <header className="fixed inset-0 z-50 mx-auto mt-4 h-16 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <GlassCard
                 as="nav"
                 aria-label="Main navigation"
