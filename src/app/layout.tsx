@@ -38,7 +38,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
             </head>
-            <body className="flex min-h-full flex-col">
+            <body className="flex min-h-full flex-col" suppressHydrationWarning>
                 <Providers>
                     <ThemeProvider>
                         <SmoothScrollProvider>

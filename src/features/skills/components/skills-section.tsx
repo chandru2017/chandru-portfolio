@@ -4,6 +4,8 @@ import { Container } from '@/components/layout/container';
 import { GlassCard } from '@/components/ui-custom/glass-card';
 import { Stagger } from '@/components/motion/stagger';
 import { Marquee } from '@/components/motion/marquee';
+import { Icon } from '@iconify/react';
+import { getSkillIcon } from '@/features/skills/constants/skill-icons';
 import { coreTech, skillGroups } from '@/content';
 
 export function SkillsSection() {
@@ -44,14 +46,18 @@ export function SkillsSection() {
                 <Stagger className="mt-16" delay={0.3}>
                     <h3 className="text-primary mb-4 text-sm font-semibold tracking-widest uppercase">Core tech</h3>
                     <Marquee label="Core technologies" duration={30} className="overflow-hidden">
-                        {coreTech.map((tech) => (
-                            <span
-                                key={tech}
-                                className="border-border bg-background text-foreground inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-medium whitespace-nowrap"
-                            >
-                                {tech}
-                            </span>
-                        ))}
+                        {coreTech.map((tech) => {
+                            const icon = getSkillIcon(tech);
+                            return (
+                                <GlassCard
+                                    key={tech}
+                                    className="flex h-20 min-w-[90px] flex-col items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-[10px] font-medium whitespace-nowrap text-white"
+                                >
+                                    <Icon icon={icon.icon} className="size-7 h-7 w-7 flex-shrink-0" />
+                                    <span>{tech}</span>
+                                </GlassCard>
+                            );
+                        })}
                     </Marquee>
                 </Stagger>
             </Container>

@@ -22,8 +22,6 @@ export const coreTech: readonly string[] = [
     'GitHub',
     'GitLab',
     'CI/CD',
-    'Docker',
-    'AWS',
     'Vercel',
 ] as const;
 
