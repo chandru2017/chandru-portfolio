@@ -3,6 +3,7 @@ name: 07-scheduler-contact
 description: Interview scheduler dialog and contact form
 disable-model-invocation: true
 ---
+
 Follow .github/copilot-instructions.md.
 Build features/scheduler and features/contact.
 Scheduler: shadcn Dialog (glass) driven by Redux schedulerOpen, lazy-loaded Cal.com/Calendly embed using

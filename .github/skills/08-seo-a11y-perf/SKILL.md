@@ -1,8 +1,9 @@
 ---
 name: 08-seo-a11y-perf
-description: "SEO, accessibility and performance audit"
+description: 'SEO, accessibility and performance audit'
 disable-model-invocation: true
 ---
+
 Follow .github/copilot-instructions.md.
 Audit and fix:
 SEO: metadata API, title template, OG/Twitter, canonical, sitemap.ts, robots.ts, dynamic opengraph-image,

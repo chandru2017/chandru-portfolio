@@ -3,6 +3,7 @@ name: 05-skills-experience
 description: Skills and Experience sections
 disable-model-invocation: true
 ---
+
 Follow .github/copilot-instructions.md.
 Build features/skills and features/experience.
 Skills: grouped glass cards from skillGroups, Stagger entrance, chip hover animation, plus a Marquee of core tech.

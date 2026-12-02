@@ -1,8 +1,9 @@
 ---
 name: 09-final-polish
-description: "Error pages, README, CI, final review"
+description: 'Error pages, README, CI, final review'
 disable-model-invocation: true
 ---
+
 Follow .github/copilot-instructions.md.
 Add error.tsx, not-found.tsx, loading states, README (setup, scripts, env vars, folder architecture,
 how to edit content), GitHub Actions CI (lint, typecheck, build).

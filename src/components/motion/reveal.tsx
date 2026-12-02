@@ -3,10 +3,7 @@
 import { motion, useInView } from 'motion/react';
 import { useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import {
-    useIsHydrated,
-    useReducedMotionPreference,
-} from '@/hooks/use-reduced-motion-preference';
+import { useIsHydrated, useReducedMotionPreference } from '@/hooks/use-reduced-motion-preference';
 
 /** Directions from which a revealed element can enter. */
 export type RevealDirection = 'up' | 'down' | 'left' | 'right';
@@ -53,8 +50,7 @@ export const Reveal = ({
     const reduceMotion = useReducedMotionPreference();
     const motionEnabled = useIsHydrated() && !reduceMotion;
     const axis = directionOffset[direction];
-    const signedDistance =
-        direction === 'up' || direction === 'left' ? distance : -distance;
+    const signedDistance = direction === 'up' || direction === 'left' ? distance : -distance;
     const hidden = {
         opacity: 0,
         [axis]: signedDistance,
@@ -72,4 +68,4 @@ export const Reveal = ({
             {children}
         </motion.div>
     );
-};;;
+};

@@ -1,8 +1,9 @@
 ---
 name: 06-projects-education-achievements
-description: "Projects, Education, Achievements"
+description: 'Projects, Education, Achievements'
 disable-model-invocation: true
 ---
+
 Follow .github/copilot-instructions.md.
 Build features/projects, education, achievements.
 Projects: featured grid with GlassCard, image with hover zoom/tilt (placeholder if image missing),

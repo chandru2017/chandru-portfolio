@@ -1,5 +1,5 @@
 {
-  "chat.promptFilesLocations": {
-    ".github/prompts": true
-  }
+    "chat.promptFilesLocations": {
+        ".github/prompts": true
+    }
 }

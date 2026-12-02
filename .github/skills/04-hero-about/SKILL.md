@@ -3,6 +3,7 @@ name: 04-hero-about
 description: Hero and About sections
 disable-model-invocation: true
 ---
+
 Follow .github/copilot-instructions.md.
 Build features/hero and features/about following the screenshot.
 Hero: TextReveal for name and role, summary, availability badge ('Immediate Joiner'),

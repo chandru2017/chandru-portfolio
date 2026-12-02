@@ -1,10 +1,6 @@
 'use client';
 
-import {
-    motion,
-    useMotionValue,
-    useSpring,
-} from 'motion/react';
+import { motion, useMotionValue, useSpring } from 'motion/react';
 import { useRef, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { useReducedMotionPreference } from '@/hooks/use-reduced-motion-preference';
@@ -24,12 +20,7 @@ export interface MagneticProps {
 /**
  * Adds a restrained pointer-following transform; touch and reduced motion stay static.
  */
-export const Magnetic = ({
-    children,
-    strength = 0.18,
-    maxDistance = 12,
-    className,
-}: MagneticProps) => {
+export const Magnetic = ({ children, strength = 0.18, maxDistance = 12, className }: MagneticProps) => {
     const ref = useRef<HTMLDivElement>(null);
     const reduceMotion = useReducedMotionPreference();
     const x = useMotionValue(0);
@@ -44,16 +35,10 @@ export const Magnetic = ({
         if (!bounds) return;
 
         x.set(
-            Math.max(
-                -maxDistance,
-                Math.min(maxDistance, (event.clientX - bounds.left - bounds.width / 2) * strength),
-            ),
+            Math.max(-maxDistance, Math.min(maxDistance, (event.clientX - bounds.left - bounds.width / 2) * strength)),
         );
         y.set(
-            Math.max(
-                -maxDistance,
-                Math.min(maxDistance, (event.clientY - bounds.top - bounds.height / 2) * strength),
-            ),
+            Math.max(-maxDistance, Math.min(maxDistance, (event.clientY - bounds.top - bounds.height / 2) * strength)),
         );
     };
 

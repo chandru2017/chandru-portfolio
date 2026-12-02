@@ -3,10 +3,7 @@
 import { Children, isValidElement, useRef, type ReactNode } from 'react';
 import { motion, useInView } from 'motion/react';
 import { cn } from '@/lib/utils';
-import {
-    useIsHydrated,
-    useReducedMotionPreference,
-} from '@/hooks/use-reduced-motion-preference';
+import { useIsHydrated, useReducedMotionPreference } from '@/hooks/use-reduced-motion-preference';
 
 /** Props for a group whose children reveal in sequence. */
 export interface StaggerProps {
@@ -51,7 +48,7 @@ export const Stagger = ({
             {Children.map(children, (child, index) => {
                 const hidden = { opacity: 0, y: distance };
                 const visible = { opacity: 1, y: 0 };
-                const childKey = isValidElement(child) ? child.key ?? index : index;
+                const childKey = isValidElement(child) ? (child.key ?? index) : index;
 
                 return (
                     <motion.div
@@ -70,4 +67,4 @@ export const Stagger = ({
             })}
         </div>
     );
-};;
+};

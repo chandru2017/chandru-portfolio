@@ -3,6 +3,7 @@ name: 02-motion-primitives
 description: Motion primitives and Lenis smooth scroll
 disable-model-invocation: true
 ---
+
 Follow .github/copilot-instructions.md.
 Build src/components/motion/: Reveal (fade+translate on view, direction prop, once),
 Stagger, TextReveal (word/line mask reveal), Parallax (useScroll + useTransform),
