@@ -7,9 +7,9 @@ import { Stagger } from '@/components/motion/Stagger';
 import { GraduationCap, Calendar } from 'lucide-react';
 import { education } from '@/content';
 
-export function EducationSection() {
+export const EducationSection = () => {
     return (
-        <section id="education" data-section="education" className="scroll-mt-28 py-16 sm:py-24">
+        <section id="education" data-section="education" className="scroll-mt-28 pb-16 sm:pb-24">
             <Container>
                 <Reveal>
                     <p className="text-primary text-sm font-semibold tracking-widest uppercase">Education</p>
@@ -18,7 +18,7 @@ export function EducationSection() {
                     </h2>
                 </Reveal>
 
-                <Stagger className="mt-10 grid gap-6" staggerDelay={0.1}>
+                <Stagger className="mt-10 grid gap-6 md:grid-cols-2" staggerDelay={0.1}>
                     {education.map((edu) => (
                         <GlassCard key={`${edu.institution}-${edu.degree}`} hoverable className="p-6">
                             <div className="flex items-start gap-4">
@@ -42,4 +42,4 @@ export function EducationSection() {
             </Container>
         </section>
     );
-}
+};

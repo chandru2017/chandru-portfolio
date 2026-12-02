@@ -12,7 +12,7 @@ export function ContactSection() {
         <section
             id="contact"
             data-section="contact"
-            className="relative py-20 md:py-28 lg:py-32"
+            className="relative py-20 md:pb-28 lg:pb-32"
             aria-labelledby="contact-heading"
         >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -130,23 +130,6 @@ export function ContactSection() {
                                 </div>
                             </GlassCard>
                         </Stagger>
-
-                        {/* Availability badge */}
-                        <GlassCard className="mt-8 p-6 text-center">
-                            <div className="bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full px-4 py-2 font-medium">
-                                <span className="relative flex h-2 w-2">
-                                    <span
-                                        className="bg-primary absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"
-                                        aria-hidden="true"
-                                    />
-                                    <span
-                                        className="bg-primary relative inline-flex h-2 w-2 rounded-full"
-                                        aria-hidden="true"
-                                    />
-                                </span>
-                                {profile.availability}
-                            </div>
-                        </GlassCard>
                     </div>
 
                     {/* Contact Form - Right Column */}
