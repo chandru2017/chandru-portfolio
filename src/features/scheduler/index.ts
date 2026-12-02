@@ -1,1 +1,1 @@
-export * from './components/scheduler-dialog';
+export * from './components/SchedulerDialog';

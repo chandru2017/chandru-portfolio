@@ -17,10 +17,7 @@ export const SmoothScrollProvider = ({ children }: SmoothScrollProviderProps) =>
     const reduceMotion = useReducedMotionPreference();
 
     useEffect(() => {
-        if (
-            reduceMotion ||
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ) {
+        if (reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             return;
         }
 

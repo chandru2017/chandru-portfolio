@@ -15,6 +15,7 @@ export const ThemeProvider = ({ children, ...props }: ThemeProviderProps) => {
             defaultTheme="system"
             enableSystem
             disableTransitionOnChange
+            scriptProps={{ type: 'application/json' }}
             forcedTheme={undefined}
             {...props}
         >

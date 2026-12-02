@@ -3,10 +3,7 @@
 import { Fragment, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
-import {
-    useIsHydrated,
-    useReducedMotionPreference,
-} from '@/hooks/use-reduced-motion-preference';
+import { useIsHydrated, useReducedMotionPreference } from '@/hooks/use-reduced-motion-preference';
 
 /** Text segmentation strategy for a masked reveal. */
 export type TextRevealMode = 'word' | 'line';
@@ -49,11 +46,7 @@ export const TextReveal = ({
     const Tag = as;
     const normalizedText = text.replace(/\s+/g, ' ').trim();
     const enter = (index: number, children: ReactNode) => (
-        <span
-            key={index}
-            aria-hidden="true"
-            className="block overflow-hidden"
-        >
+        <span key={index} aria-hidden="true" className="block overflow-hidden">
             <motion.span
                 initial={motionEnabled ? { opacity: 0, y: '110%' } : false}
                 animate={{ opacity: 1, y: 0 }}
@@ -69,11 +62,7 @@ export const TextReveal = ({
     );
 
     return (
-        <Tag
-            key={motionEnabled ? 'animated' : 'static'}
-            className={cn(className)}
-            aria-label={normalizedText}
-        >
+        <Tag key={motionEnabled ? 'animated' : 'static'} className={cn(className)} aria-label={normalizedText}>
             {mode === 'line'
                 ? text.split('\n').map((line, index) => enter(index, line))
                 : text
@@ -81,10 +70,7 @@ export const TextReveal = ({
                       .split(/\s+/)
                       .map((word, index, words) => (
                           <Fragment key={index}>
-                              <span
-                                  aria-hidden="true"
-                                  className="inline-block overflow-hidden align-bottom"
-                              >
+                              <span aria-hidden="true" className="inline-block overflow-hidden align-bottom">
                                   <motion.span
                                       initial={motionEnabled ? { opacity: 0, y: '110%' } : false}
                                       animate={{ opacity: 1, y: 0 }}
@@ -102,4 +88,4 @@ export const TextReveal = ({
                       ))}
         </Tag>
     );
-};;
+};

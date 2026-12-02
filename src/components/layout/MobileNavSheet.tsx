@@ -2,9 +2,9 @@
 
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { GlassCard } from '@/components/ui-custom/glass-card';
+import { Button } from '@/components/ui/Button';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/Sheet';
+import { GlassCard } from '@/components/ui-custom/GlassCard';
 import { Stagger } from '@/components/motion';
 import { navigationLinks, profile } from '@/content';
 import { cn } from '@/lib/utils';

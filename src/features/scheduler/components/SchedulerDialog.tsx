@@ -2,7 +2,7 @@
 
 import { cn } from '@/lib/utils';
 import { Mail, Phone, X, Loader2 } from 'lucide-react';
-import { LinkedinIcon } from '@/components/ui-custom/brand-icons';
+import { LinkedinIcon } from '@/components/ui-custom/BrandIcons';
 import { profile } from '@/content/profile';
 import {
     Dialog,
@@ -12,7 +12,7 @@ import {
     DialogHeader,
     DialogTitle,
     DialogClose,
-} from '@/components/ui/dialog';
+} from '@/components/ui/Dialog';
 import { useAppSelector, useAppDispatch } from '@/store/hooks';
 import { setSchedulerOpen } from '@/store/ui-slice';
 import { useReducedMotionPreference } from '@/hooks/use-reduced-motion-preference';

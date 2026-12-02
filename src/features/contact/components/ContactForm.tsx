@@ -6,10 +6,10 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { Textarea } from '@/components/ui/Textarea';
+import { Label } from '@/components/ui/Label';
 
 const contactSchema = z.object({
     name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -103,7 +103,7 @@ export function ContactForm() {
 
             {/* Name field */}
             <div className="space-y-2">
-                <Label htmlFor="name" className="text-sm font-medium text-foreground">
+                <Label htmlFor="name" className="text-foreground text-sm font-medium">
                     Name
                 </Label>
                 <Input
@@ -115,11 +115,11 @@ export function ContactForm() {
                     disabled={isSubmitting || submitState === 'success'}
                     className={cn(
                         errors.name && 'border-destructive focus-visible:ring-destructive',
-                        submitState === 'success' && 'bg-muted/50'
+                        submitState === 'success' && 'bg-muted/50',
                     )}
                 />
                 {errors.name && (
-                    <p id="name-error" className="text-sm text-destructive flex items-center gap-1" role="alert">
+                    <p id="name-error" className="text-destructive flex items-center gap-1 text-sm" role="alert">
                         <AlertCircle className="size-3" aria-hidden="true" />
                         {errors.name.message}
                     </p>
@@ -128,11 +128,14 @@ export function ContactForm() {
 
             {/* Email field */}
             <div className="space-y-2">
-                <Label htmlFor="email" className="text-sm font-medium text-foreground">
+                <Label htmlFor="email" className="text-foreground text-sm font-medium">
                     Email
                 </Label>
                 <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" aria-hidden="true" />
+                    <Mail
+                        className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2"
+                        aria-hidden="true"
+                    />
                     <Input
                         id="email"
                         type="email"
@@ -144,12 +147,12 @@ export function ContactForm() {
                         className={cn(
                             'pl-10',
                             errors.email && 'border-destructive focus-visible:ring-destructive',
-                            submitState === 'success' && 'bg-muted/50'
+                            submitState === 'success' && 'bg-muted/50',
                         )}
                     />
                 </div>
                 {errors.email && (
-                    <p id="email-error" className="text-sm text-destructive flex items-center gap-1" role="alert">
+                    <p id="email-error" className="text-destructive flex items-center gap-1 text-sm" role="alert">
                         <AlertCircle className="size-3" aria-hidden="true" />
                         {errors.email.message}
                     </p>
@@ -158,7 +161,7 @@ export function ContactForm() {
 
             {/* Subject field */}
             <div className="space-y-2">
-                <Label htmlFor="subject" className="text-sm font-medium text-foreground">
+                <Label htmlFor="subject" className="text-foreground text-sm font-medium">
                     Subject
                 </Label>
                 <Input
@@ -170,11 +173,11 @@ export function ContactForm() {
                     disabled={isSubmitting || submitState === 'success'}
                     className={cn(
                         errors.subject && 'border-destructive focus-visible:ring-destructive',
-                        submitState === 'success' && 'bg-muted/50'
+                        submitState === 'success' && 'bg-muted/50',
                     )}
                 />
                 {errors.subject && (
-                    <p id="subject-error" className="text-sm text-destructive flex items-center gap-1" role="alert">
+                    <p id="subject-error" className="text-destructive flex items-center gap-1 text-sm" role="alert">
                         <AlertCircle className="size-3" aria-hidden="true" />
                         {errors.subject.message}
                     </p>
@@ -183,11 +186,11 @@ export function ContactForm() {
 
             {/* Message field */}
             <div className="space-y-2">
-                <Label htmlFor="message" className="text-sm font-medium text-foreground">
+                <Label htmlFor="message" className="text-foreground text-sm font-medium">
                     Message
                 </Label>
                 <div className="relative">
-                    <MessageSquare className="absolute left-3 top-3 size-4 text-muted-foreground" aria-hidden="true" />
+                    <MessageSquare className="text-muted-foreground absolute top-3 left-3 size-4" aria-hidden="true" />
                     <Textarea
                         id="message"
                         placeholder="Tell me about the role, project, or question..."
@@ -199,12 +202,12 @@ export function ContactForm() {
                         className={cn(
                             'pl-10',
                             errors.message && 'border-destructive focus-visible:ring-destructive',
-                            submitState === 'success' && 'bg-muted/50'
+                            submitState === 'success' && 'bg-muted/50',
                         )}
                     />
                 </div>
                 {errors.message && (
-                    <p id="message-error" className="text-sm text-destructive flex items-center gap-1" role="alert">
+                    <p id="message-error" className="text-destructive flex items-center gap-1 text-sm" role="alert">
                         <AlertCircle className="size-3" aria-hidden="true" />
                         {errors.message.message}
                     </p>
@@ -215,7 +218,7 @@ export function ContactForm() {
             <div className="space-y-4">
                 <Button
                     type="submit"
-                    className="w-full sm:w-auto min-h-[48px] gap-2"
+                    className="min-h-[48px] w-full gap-2 sm:w-auto"
                     disabled={isSubmitting || submitState === 'success'}
                     aria-busy={isSubmitting}
                 >
@@ -223,18 +226,14 @@ export function ContactForm() {
                     {submitState === 'success' && <CheckCircle className="size-4" aria-hidden="true" />}
                     {!isSubmitting && submitState !== 'success' && <Send className="size-4" aria-hidden="true" />}
                     <span>
-                        {isSubmitting
-                            ? 'Sending...'
-                            : submitState === 'success'
-                            ? 'Message Sent!'
-                            : 'Send Message'}
+                        {isSubmitting ? 'Sending...' : submitState === 'success' ? 'Message Sent!' : 'Send Message'}
                     </span>
                 </Button>
 
                 {/* Error message */}
                 {submitState === 'error' && (
                     <div
-                        className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive"
+                        className="border-destructive/30 bg-destructive/10 text-destructive flex items-center gap-2 rounded-lg border p-4 text-sm"
                         role="alert"
                         aria-live="polite"
                     >

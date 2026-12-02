@@ -1,9 +1,9 @@
 'use client';
 
 // import { Zap, FileText, Award } from 'lucide-react';
-import { Container } from '@/components/layout/container';
-import { GlassCard } from '@/components/ui-custom/glass-card';
-import { Reveal } from '@/components/motion/reveal';
+import { Container } from '@/components/layout/Container';
+import { GlassCard } from '@/components/ui-custom/GlassCard';
+import { Reveal } from '@/components/motion/Reveal';
 import { experience } from '@/content/experience';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';

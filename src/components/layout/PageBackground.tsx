@@ -18,35 +18,17 @@ export function PageBackground() {
     const opacityClass = isMobile ? 'opacity-40' : 'opacity-100';
 
     return (
-        <div aria-hidden="true" className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
             <motion.div
-                animate={
-                    shouldAnimate
-                        ? { x: [0, 28, -12, 0], y: [0, -18, 12, 0] }
-                        : undefined
-                }
+                animate={shouldAnimate ? { x: [0, 28, -12, 0], y: [0, -18, 12, 0] } : undefined}
                 transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-                className={`
-                    absolute -top-52 left-[8%] size-[36rem] rounded-full
-                    bg-violet-500/12 dark:bg-violet-500/10
-                    blur-3xl md:blur-3xl
-                    ${opacityClass}
-                `}
+                className={`absolute -top-52 left-[8%] size-[36rem] rounded-full bg-violet-500/12 blur-3xl md:blur-3xl dark:bg-violet-500/10 ${opacityClass} `}
                 style={{ willChange: shouldAnimate ? 'transform' : 'auto' }}
             />
             <motion.div
-                animate={
-                    shouldAnimate
-                        ? { x: [0, -22, 16, 0], y: [0, 20, -10, 0] }
-                        : undefined
-                }
+                animate={shouldAnimate ? { x: [0, -22, 16, 0], y: [0, 20, -10, 0] } : undefined}
                 transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-                className={`
-                    absolute right-[-12rem] bottom-[-10rem] size-[32rem] rounded-full
-                    bg-indigo-400/10 dark:bg-indigo-400/8
-                    blur-3xl md:blur-3xl
-                    ${opacityClass}
-                `}
+                className={`absolute right-[-12rem] bottom-[-10rem] size-[32rem] rounded-full bg-indigo-400/10 blur-3xl md:blur-3xl dark:bg-indigo-400/8 ${opacityClass} `}
                 style={{ willChange: shouldAnimate ? 'transform' : 'auto' }}
             />
         </div>

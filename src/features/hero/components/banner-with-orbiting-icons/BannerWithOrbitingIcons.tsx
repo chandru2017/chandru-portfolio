@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { profile } from '@/content';
 import { TECH_ICONS } from '@/features/hero/constants/tech-icons';
-import { OrbitingIcon } from '@/features/hero/components/orbiting-icon';
+import { OrbitingIcon } from '@/features/hero/components/orbiting-icon/OrbitingIcon';
 
 interface BannerWithOrbitingIconsProps {
     reduceMotion: boolean | null;

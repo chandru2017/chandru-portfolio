@@ -1,13 +1,13 @@
 'use client';
 
-import { GlassCard } from '@/components/ui-custom/glass-card';
+import { GlassCard } from '@/components/ui-custom/GlassCard';
 import { profile } from '@/content';
 
 const GLOW_COLORS = [
-    'rgba(6, 182, 212, 0.4)',   // cyan
-    'rgba(249, 115, 22, 0.4)',  // orange
-    'rgba(59, 130, 246, 0.4)',  // blue
-    'rgba(16, 185, 129, 0.4)',  // emerald
+    'rgba(6, 182, 212, 0.4)', // cyan
+    'rgba(249, 115, 22, 0.4)', // orange
+    'rgba(59, 130, 246, 0.4)', // blue
+    'rgba(16, 185, 129, 0.4)', // emerald
 ] as const;
 
 interface StatCardProps {
@@ -21,7 +21,7 @@ const StatCard = ({ value, suffix, label, glowColor }: StatCardProps) => {
     return (
         <GlassCard
             hoverable
-            className="p-4 text-center sm:p-6 relative"
+            className="relative p-4 text-center sm:p-6"
             style={{
                 boxShadow: `
                     0 0 0 1px rgba(255, 255, 255, 0.1),
@@ -36,16 +36,14 @@ const StatCard = ({ value, suffix, label, glowColor }: StatCardProps) => {
                 {value}
                 {suffix}
             </div>
-            <p className="mt-1 text-sm font-medium text-slate-300 sm:text-base">
-                {label}
-            </p>
+            <p className="mt-1 text-sm font-medium text-slate-300 sm:text-base">{label}</p>
         </GlassCard>
     );
 };
 
 export const StatsCards = () => {
     return (
-        <div className="relative z-10 mt-12 sm:mt-14 max-w-3xl">
+        <div className="relative z-10 mt-12 max-w-3xl sm:mt-14">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
                 {profile.stats.map((stat, i) => {
                     const glowColor = GLOW_COLORS[i % GLOW_COLORS.length];

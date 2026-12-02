@@ -22,7 +22,7 @@ export const ThemeToggle = () => {
     const nextTheme = isDark ? 'light' : 'dark';
 
     if (!mounted) {
-        return <span aria-hidden="true" className="size-9 rounded-full border border-border" />;
+        return <span aria-hidden="true" className="border-border size-9 rounded-full border" />;
     }
 
     return (
@@ -30,7 +30,7 @@ export const ThemeToggle = () => {
             type="button"
             onClick={() => setTheme(nextTheme)}
             aria-label={`Switch to ${nextTheme} theme`}
-            className="relative grid size-9 place-items-center overflow-hidden rounded-full border border-border bg-card text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="border-border bg-card text-foreground focus-visible:ring-ring relative grid size-9 place-items-center overflow-hidden rounded-full border focus-visible:ring-2 focus-visible:outline-none"
         >
             <motion.span
                 key={isDark ? 'moon' : 'sun'}

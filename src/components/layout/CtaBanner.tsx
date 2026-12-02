@@ -2,7 +2,7 @@
 
 import { cn } from '@/lib/utils';
 import { ArrowRight, Calendar, Mail, Sparkles } from 'lucide-react';
-import { GlassCard } from '@/components/ui-custom/glass-card';
+import { GlassCard } from '@/components/ui-custom/GlassCard';
 import { useAppDispatch } from '@/store/hooks';
 import { setSchedulerOpen } from '@/store/ui-slice';
 

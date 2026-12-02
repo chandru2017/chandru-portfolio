@@ -11,7 +11,7 @@ export const HeroBackground = () => {
                 fill
                 priority
                 sizes="100vw"
-                className="object-cover object-center w-full h-full"
+                className="h-full w-full object-cover object-center"
             />
             {/* Cohesive gradient overlay to unify background and banner image */}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0f172a]/40 via-[#1e1b4b]/30 to-[#312e81]/20" />

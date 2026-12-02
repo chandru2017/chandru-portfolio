@@ -23,20 +23,17 @@ const EducationSection = dynamic(() => import('@/features/education').then((mod)
     loading: () => <div className="h-64" aria-hidden="true" />,
 });
 
-const AchievementsSection = dynamic(
-    () => import('@/features/achievements').then((mod) => mod.AchievementsSection),
-    {
-        ssr: false,
-        loading: () => <div className="h-64" aria-hidden="true" />,
-    }
-);
+const AchievementsSection = dynamic(() => import('@/features/achievements').then((mod) => mod.AchievementsSection), {
+    ssr: false,
+    loading: () => <div className="h-64" aria-hidden="true" />,
+});
 
 const ContactSection = dynamic(() => import('@/features/contact').then((mod) => mod.ContactSection), {
     ssr: false,
     loading: () => <div className="h-64" aria-hidden="true" />,
 });
 
-export function BelowFoldSections() {
+export const BelowFoldSections = () => {
     return (
         <>
             <SkillsSection />
@@ -47,4 +44,4 @@ export function BelowFoldSections() {
             <ContactSection />
         </>
     );
-}
+};

@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowUpRight } from 'lucide-react';
-import { GlassCard } from '@/components/ui-custom/glass-card';
+import { GlassCard } from '@/components/ui-custom/GlassCard';
 import { Magnetic } from '@/components/motion';
 import { scheduleInterviewHref } from '@/lib/contact';
 

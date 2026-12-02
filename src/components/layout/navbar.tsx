@@ -3,14 +3,14 @@
 import { ArrowUpRight, Code2 } from 'lucide-react';
 import { useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { GlassCard } from '@/components/ui-custom/glass-card';
-import { ThemeToggle } from '@/components/theme-toggle';
+import { GlassCard } from '@/components/ui-custom/GlassCard';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { navigationLinks, profile } from '@/content';
 import { cn } from '@/lib/utils';
 import { scheduleInterviewHref } from '@/lib/contact';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { setActiveSection, setMobileNavOpen } from '@/store/ui-slice';
-import { MobileNavSheet } from './mobile-nav-sheet';
+import { MobileNavSheet } from './MobileNavSheet';
 
 const subscribeToScroll = (onChange: () => void) => {
     window.addEventListener('scroll', onChange, { passive: true });

@@ -2,7 +2,7 @@
 
 import { HeroSection } from '@/features/hero';
 import { AboutSection } from '@/features/about';
-import { BelowFoldSections } from './below-fold-sections';
+import { BelowFoldSections } from './BelowFoldSections';
 
 const Home = () => {
     return (

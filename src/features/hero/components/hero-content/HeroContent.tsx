@@ -1,10 +1,10 @@
 'use client';
 
 import { ArrowUpRight, Download, MapPin } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { TextReveal } from '@/components/motion/text-reveal';
-import { Magnetic } from '@/components/motion/magnetic';
-import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
+import { Badge } from '@/components/ui/Badge';
+import { TextReveal } from '@/components/motion/TextReveal';
+import { Magnetic } from '@/components/motion/Magnetic';
+import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/Tooltip';
 import { Icon } from '@iconify/react';
 import { profile } from '@/content';
 import { scheduleInterviewHref } from '@/lib/contact';

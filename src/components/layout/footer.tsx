@@ -1,5 +1,5 @@
 import { BriefcaseBusiness, Code2, Mail } from 'lucide-react';
-import { Container } from '@/components/layout/container';
+import { Container } from '@/components/layout/Container';
 import { navigationLinks, profile } from '@/content';
 
 const socialLinks = [

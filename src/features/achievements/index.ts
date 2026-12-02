@@ -1,1 +1,1 @@
-export * from './components/achievements-section';
+export * from './components/AchievementsSection';

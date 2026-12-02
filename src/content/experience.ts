@@ -20,18 +20,12 @@ export const experience: readonly Experience[] = [
         end: 'Present',
         logo: '/logos/tartlabs-logo.png',
         description:
-            'AI-driven software development company specializing in enterprise web applications, SaaS platforms, AI solutions, healthcare products, and digital transformation services.',
+            'An AI-driven software development company specializing in enterprise-grade platforms, SaaS, and digital transformation solutions.',
         responsibilities: [
-            'Designed and developed scalable enterprise web applications, SaaS products, and corporate websites using React.js, Next.js, TypeScript, HTML5, CSS3, and Tailwind CSS.',
-            'Architected reusable component libraries and scalable frontend solutions to improve development efficiency and maintainability.',
-            'Integrated REST APIs and third-party services into frontend applications.',
-            'Implemented Server-Side Rendering (SSR) and Static Site Generation (SSG) using Next.js.',
-            'Improved Core Web Vitals, Google Lighthouse scores, and application performance through code splitting, lazy loading, bundle optimization, and image optimization.',
-            'Applied Technical SEO best practices, including Schema Markup and structured metadata, to improve search visibility.',
-            'Ensured Web Accessibility (WCAG 2.1) compliance using semantic HTML, ARIA attributes, and keyboard navigation.',
-            'Conducted code reviews, mentored junior developers, and promoted frontend best practices.',
-            'Worked in Agile/Scrum environments using Git, GitHub, GitLab, Jira, and Figma.',
-            'Integrated analytics and tracking tools including Google Tag Manager, Microsoft Clarity, Hotjar, and Leadfeeder.',
+            'Designed and developed scalable enterprise web applications using React.js, Next.js, and TypeScript.',
+            'Architected reusable component libraries and scalable frontend solutions to improve maintainability.',
+            'Improved Core Web Vitals, Lighthouse scores, and application performance through lazy loading.',
+            'Ensured Web Accessibility (WCAG 2.1 AA) compliance using semantic HTML, ARIA, and best practices.',
         ],
         achievements: [
             'Delivered 5+ enterprise applications, SaaS platforms, and corporate websites.',
@@ -51,13 +45,13 @@ export const experience: readonly Experience[] = [
         end: 'Aug 2017',
         logo: '/logos/nano-nino-logo.png',
         description:
-            'Web application development using HTML, CSS, Bootstrap, AngularJS, PHP, and MySQL to build responsive user interfaces and dynamic web applications.',
+            'A web application development agency building responsive interfaces and dynamic, custom solutions.',
         responsibilities: [
-            'Developed responsive web pages and user interfaces using HTML, CSS, Bootstrap, and AngularJS.',
-            'Implemented dynamic application features using AngularJS, PHP, and MySQL, integrating frontend components with backend logic and database operations.',
-            'Maintained website layouts for cross-browser compatibility and usability; helped debug, test, and resolve application issues.',
-            'Collaborated with team members to deliver features aligned with project requirements.',
+            'Developed responsive web pages and user interfaces using HTML5, CSS3, Bootstrap, and AngularJS.',
+            'Implemented dynamic features using AngularJS, PHP, and MySQL, integrating with backend logic.',
+            'Maintained website layouts for cross-browser compatibility, responsiveness, and usability.',
+            'Collaborated with team members to deliver features aligned with client requirements and specifications.',
         ],
-        tech: ['HTML', 'CSS', 'Bootstrap', 'AngularJS', 'PHP', 'MySQL'],
+        tech: ['HTML5', 'CSS3', 'Bootstrap', 'AngularJS', 'PHP', 'MySQL'],
     },
 ] as const;

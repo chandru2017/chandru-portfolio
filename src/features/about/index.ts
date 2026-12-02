@@ -1,1 +1,1 @@
-export * from './components/about-section';
+export * from './components/AboutSection';

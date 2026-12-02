@@ -1,14 +1,14 @@
 'use client';
 
-import { Container } from '@/components/layout/container';
-import { GlassCard } from '@/components/ui-custom/glass-card';
-import { Stagger } from '@/components/motion/stagger';
-import { Marquee } from '@/components/motion/marquee';
+import { Container } from '@/components/layout/Container';
+import { GlassCard } from '@/components/ui-custom/GlassCard';
+import { Stagger } from '@/components/motion/Stagger';
+import { Marquee } from '@/components/motion/Marquee';
 import { Icon } from '@iconify/react';
 import { getSkillIcon } from '@/features/skills/constants/skill-icons';
 import { coreTech, skillGroups } from '@/content';
 
-export function SkillsSection() {
+export const SkillsSection = () => {
     return (
         <section id="skills" data-section="skills" className="scroll-mt-28 pb-16 sm:pb-24">
             <Container>
@@ -63,4 +63,4 @@ export function SkillsSection() {
             </Container>
         </section>
     );
-}
+};
