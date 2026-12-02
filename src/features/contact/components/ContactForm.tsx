@@ -2,29 +2,17 @@
 
 import { cn } from '@/lib/utils';
 import { Mail, MessageSquare, Send, CheckCircle, Loader2, AlertCircle } from 'lucide-react';
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Label } from '@/components/ui/Label';
-
-const contactSchema = z.object({
-    name: z.string().min(2, 'Name must be at least 2 characters'),
-    email: z.string().email('Please enter a valid email address'),
-    subject: z.string().min(5, 'Subject must be at least 5 characters'),
-    message: z.string().min(20, 'Message must be at least 20 characters'),
-    // Honeypot field - should remain empty
-    website: z.string().optional(),
-});
-
-type ContactFormData = z.infer<typeof contactSchema>;
+import { useContactForm } from '@/features/contact/hooks/useContactForm';
+import { contactSchema, type ContactFormData } from '@/features/contact/schema';
 
 export function ContactForm() {
-    const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-    const [errorMessage, setErrorMessage] = useState<string>('');
+    const { errorMessage, submitContactForm, submitState } = useContactForm();
 
     const {
         register,
@@ -37,49 +25,9 @@ export function ContactForm() {
     });
 
     const onSubmit = async (data: ContactFormData) => {
-        // Honeypot check - if website field is filled, it's likely a bot
-        if (data.website) {
-            return; // Silently ignore
-        }
-
-        setSubmitState('submitting');
-        setErrorMessage('');
-
-        try {
-            const response = await fetch('/api/contact', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    name: data.name,
-                    email: data.email,
-                    subject: data.subject,
-                    message: data.message,
-                }),
-            });
-
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(result.error || 'Failed to send message');
-            }
-
-            setSubmitState('success');
+        const wasSubmitted = await submitContactForm(data);
+        if (wasSubmitted) {
             reset();
-
-            // Reset success state after 5 seconds
-            setTimeout(() => {
-                setSubmitState('idle');
-            }, 5000);
-        } catch (error) {
-            setSubmitState('error');
-            setErrorMessage(error instanceof Error ? error.message : 'Something went wrong. Please try again.');
-
-            // Reset error state after 5 seconds
-            setTimeout(() => {
-                setSubmitState('idle');
-            }, 5000);
         }
     };
 
