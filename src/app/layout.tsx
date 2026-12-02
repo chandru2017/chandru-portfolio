@@ -32,7 +32,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
         <html
             lang="en"
             suppressHydrationWarning
-            className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+            className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased motion-reduce:scroll-auto`}
         >
             <head>
                 <Script
@@ -70,7 +70,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
                             <PageBackground />
                             <SkipToContent />
                             <Navbar />
-                            <div className="flex-1 pb-20 md:pb-0">{children}</div>
+                            <div className="flex-1 pb-8 md:pb-0">{children}</div>
                             <CtaBanner />
                             <Footer />
                             <MobileScheduleButton />

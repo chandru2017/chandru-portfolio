@@ -63,16 +63,16 @@ export const Navbar = () => {
                 aria-label="Main navigation"
                 blurOnScroll
                 scrolled={scrolled}
-                className="flex h-16 items-center justify-between gap-4 px-4 sm:px-5"
+                className="flex h-16 items-center justify-between gap-2 px-2 sm:gap-4 sm:px-5"
             >
                 <Link
                     href="#main-content"
                     onClick={() => selectSection('home')}
-                    className="text-foreground focus-visible:ring-ring inline-flex min-w-0 items-center gap-2 font-semibold tracking-tight focus-visible:ring-2 focus-visible:outline-none"
+                    className="text-foreground focus-visible:ring-ring inline-flex min-w-0 items-center gap-1 text-sm font-semibold tracking-tight focus-visible:ring-2 focus-visible:outline-none sm:gap-2 sm:text-base"
                 >
-                    <Code2 aria-hidden="true" className="text-primary size-5 shrink-0" />
+                    <Code2 aria-hidden="true" className="text-primary size-4 shrink-0 sm:size-5" />
                     <span className="truncate">{profile.firstName}</span>
-                    <span className="text-cyan-400 drop-shadow-lg">{profile.lastName}</span>
+                    <span className="text-cyan-700 drop-shadow-lg dark:text-cyan-400">{profile.lastName}</span>
                 </Link>
 
                 <div className="hidden items-center gap-1 lg:flex">
@@ -85,7 +85,7 @@ export const Navbar = () => {
                             className={cn(
                                 'focus-visible:ring-ring rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
                                 activeSection === link.id
-                                    ? 'bg-primary/10 text-white'
+                                    ? 'bg-primary/10 text-primary'
                                     : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                             )}
                         >

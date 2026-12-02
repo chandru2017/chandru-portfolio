@@ -11,17 +11,27 @@ export interface SmoothScrollProviderProps {
 }
 
 /**
- * Enables Lenis smooth scrolling unless the user prefers reduced motion.
+ * Adds responsive, low-latency wheel scrolling while keeping touch scrolling native.
  */
 export const SmoothScrollProvider = ({ children }: SmoothScrollProviderProps) => {
     const reduceMotion = useReducedMotionPreference();
 
     useEffect(() => {
-        if (reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (
+            reduceMotion ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            window.matchMedia('(pointer: coarse)').matches
+        ) {
             return;
         }
 
-        const lenis = new Lenis({ autoRaf: true });
+        const lenis = new Lenis({
+            autoRaf: true,
+            lerp: 0.16,
+            wheelMultiplier: 1.1,
+            anchors: true,
+            stopInertiaOnNavigate: true,
+        });
 
         return () => lenis.destroy();
     }, [reduceMotion]);

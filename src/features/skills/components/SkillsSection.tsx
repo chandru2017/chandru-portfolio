@@ -55,7 +55,7 @@ export const SkillsSection = () => {
                             return (
                                 <GlassCard
                                     key={tech}
-                                    className="flex h-20 min-w-[90px] flex-col items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-[10px] font-medium whitespace-nowrap text-white"
+                                    className="text-foreground flex h-20 min-w-[90px] flex-col items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium whitespace-nowrap sm:text-sm"
                                 >
                                     <Icon icon={icon.icon} className="size-7 h-7 w-7 flex-shrink-0" />
                                     <span>{tech}</span>
