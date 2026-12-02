@@ -3,6 +3,13 @@
 Goal: a recruiter who opens it should want to schedule an interview.
 Owner: Chandrasekaran A, Senior Frontend Engineer (content lives in `src/content`).
 
+## Ongoing feature work
+
+For adding, modifying, or refactoring features after the initial build, follow
+`.github/skills/10-feature-development/SKILL.md` and its architecture reference. Skills
+`01-foundation` through `09-final-polish` describe the initial build sequence; inspect and preserve
+the current implementation rather than recreating completed sections.
+
 ## Stack
 
 Next.js App Router, React, TypeScript (strict), Tailwind CSS, shadcn/ui, Motion
@@ -26,7 +33,7 @@ next-themes. Package manager: **pnpm only**.
 
 ## Glassmorphism (cards, navbar, dialogs, sheets)
 
-- ONE reusable `<GlassCard>` in `src/components/ui-custom/glass-card.tsx` holds all glass
+- ONE reusable `<GlassCard>` in `src/components/ui-custom/GlassCard.tsx` holds all glass
   classes. Reuse it everywhere; never repeat glass classes elsewhere.
 - Dark: `bg-white/5 border border-white/10 backdrop-blur-xl shadow-lg shadow-black/30`
 - Light: `bg-white/60 border border-black/5 backdrop-blur-xl shadow-lg shadow-black/5`

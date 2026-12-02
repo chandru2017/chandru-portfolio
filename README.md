@@ -1,36 +1,467 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chandrasekaran's Developer Portfolio
 
-## Getting Started
+A single-page portfolio for Chandrasekaran A, Senior Frontend Engineer. The site presents profile,
+skills, experience, selected work, education, achievements, and contact options, with the primary
+goal of helping recruiters schedule an interview.
 
-First, run the development server:
+This README is the project guide: it explains the stack, where code and content live, how the page is
+assembled, how to make common changes, and which project-specific Copilot skills are available.
+
+## Technology
+
+| Area                 | Implementation                                            |
+| -------------------- | --------------------------------------------------------- |
+| Framework            | Next.js 16.4.6 App Router with React 19.3.0               |
+| Language             | TypeScript 5 with strict checking                         |
+| Styling              | Tailwind CSS 4.3, shadcn theme tokens, Base UI primitives |
+| Motion and scrolling | Motion 14 (`motion/react`) and Lenis                      |
+| Theme                | `next-themes`, class-based light/dark theme               |
+| UI state             | Redux Toolkit, limited to navigation and scheduler UI     |
+| Forms and validation | React Hook Form and Zod                                   |
+| Icons                | Lucide React and Iconify                                  |
+| Package manager      | pnpm (`pnpm@11.17.0`)                                     |
+
+The project uses Geist and Geist Mono through `next/font/google`. It has no test script or configured
+test runner in `package.json`; the current verification commands are lint, typecheck, and build.
+
+## Getting started
+
+Use the Node.js version supported by the installed Next.js version and use pnpm for all package
+operations.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Available commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command          | Purpose                                            |
+| ---------------- | -------------------------------------------------- |
+| `pnpm dev`       | Start the local Next.js development server         |
+| `pnpm build`     | Create the production build                        |
+| `pnpm start`     | Serve the production build; run `pnpm build` first |
+| `pnpm lint`      | Run ESLint                                         |
+| `pnpm typecheck` | Run `tsc --noEmit`                                 |
+| `pnpm format`    | Format project files with Prettier                 |
+| `pnpm prepare`   | Set up Husky hooks                                 |
 
-## Learn More
+There is currently no `pnpm test` command.
 
-To learn more about Next.js, take a look at the following resources:
+## Project configuration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| File                    | Responsibility                                                                                                                     |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `next.config.ts`        | Enables Cache Components and partial prefetching, optimizes selected package imports, and configures the optional bundle analyzer. |
+| `tsconfig.json`         | Enables strict TypeScript and maps `@/*` to `src/*`; `@/public/*` maps to `public/*`.                                              |
+| `components.json`       | shadcn configuration, style, and import aliases.                                                                                   |
+| `eslint.config.mjs`     | ESLint configuration for the project.                                                                                              |
+| `.prettierrc`           | Formatting conventions, including the Tailwind Prettier plugin.                                                                    |
+| `commitlint.config.mjs` | Uses conventional commit message rules.                                                                                            |
+| `.husky/pre-commit`     | Runs lint-staged before a commit.                                                                                                  |
+| `.husky/commit-msg`     | Checks commit messages with commitlint.                                                                                            |
+| `AGENTS.md`             | Next.js-specific agent guidance; consult the installed Next.js docs before changing framework APIs.                                |
+| `settings.json`         | Points Copilot Chat prompt-file discovery at `.github/prompts`.                                                                    |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`next-env.d.ts` and `.next/` are generated by Next.js; do not edit build output by hand.
 
-## Deploy on Vercel
+## Environment variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Copy `.env.example` to `.env.local` and configure only the integrations you plan to use. Never commit
+`.env.local` or put server secrets in a `NEXT_PUBLIC_*` variable.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable                    | Used by             | Notes                                                                                                     |
+| --------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SCHEDULER_URL` | Interview scheduler | Public Cal.com/Calendly URL. Zod validation in `src/config/env.ts` provides a `https://cal.com` fallback. |
+| `RESEND_API_KEY`            | Contact API         | Server-side Resend API key.                                                                               |
+| `EMAIL_FROM`                | Contact API         | Sender address accepted by the Resend account.                                                            |
+| `EMAIL_TO`                  | Contact API         | Recipient email address.                                                                                  |
+
+All three Resend variables are needed for email delivery. Until they are configured, a valid contact
+submission receives an explicit unavailable response rather than a false success. `NEXT_PUBLIC_GA_ID`
+is only an example in `.env.example`; analytics are not currently wired into the application.
+
+## How the application is assembled
+
+### Routes and page composition
+
+- `src/app/layout.tsx` is the root layout. It loads the fonts and global stylesheet, then composes
+  theme, Redux, smooth-scroll, navigation, page background, interview CTA, footer, and scheduler
+  providers/components.
+- `src/app/page.tsx` builds the home page from the Hero, About, and below-the-fold composition.
+- `src/app/BelowFoldSections.tsx` dynamically imports Skills, Experience, Projects, Education,
+  Achievements, and Contact sections.
+- The visible page order is Hero > About > Skills > Experience > Projects > Education >
+  Achievements > Contact > interview CTA > Footer. The shared Navbar and mobile schedule control
+  come from the root layout.
+- `src/app/api/contact/route.ts` exposes the `POST /api/contact` endpoint.
+- `src/app/globals.css` contains Tailwind/shadcn imports, theme tokens, and base styles.
+- `src/app/robots.ts`, `src/app/sitemap.ts`, and `src/app/opengraph-image.tsx` provide search and
+  social-sharing metadata resources.
+
+### Requesting a contact
+
+1. `src/features/contact/components/ContactForm.tsx` renders the form with React Hook Form.
+2. `src/features/contact/schema.ts` defines the Zod validation rules and the inferred
+   `ContactFormData` type.
+3. `src/features/contact/hooks/useContactForm.ts` submits the data, manages success/error state, and
+   resets the status after a delay.
+4. `src/app/api/contact/route.ts` validates the request again, handles the honeypot, and sends a
+   text email through Resend when configured.
+5. Delivery/configuration failures return an error response; submitted personal data is not logged.
+
+### Interview scheduling
+
+The scheduler is rendered by `src/features/scheduler/components/SchedulerDialog.tsx`. UI state for
+opening the scheduler is in the Redux UI slice. The configured scheduler URL is public; email-based
+fallback links are composed from profile content in `src/lib/contact.ts`.
+
+## Repository map
+
+```text
+.
+├── .github/
+│   ├── copilot-instructions.md
+│   └── skills/
+│       ├── 01-foundation/SKILL.md
+│       ├── 02-motion-primitives/SKILL.md
+│       ├── 03-layout/SKILL.md
+│       ├── 04-hero-about/SKILL.md
+│       ├── 05-skills-experience/SKILL.md
+│       ├── 06-projects-education-achievements/SKILL.md
+│       ├── 07-scheduler-contact/SKILL.md
+│       ├── 08-seo-a11y-perf/SKILL.md
+│       ├── 09-final-polish/SKILL.md
+│       └── 10-feature-development/
+│           ├── SKILL.md
+│           └── references/architecture.md
+├── .husky/
+│   ├── commit-msg
+│   └── pre-commit
+├── public/
+│   ├── chandru-bg-img.png
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── logos/
+│   │   ├── nano-nino-logo.png
+│   │   └── tartlabs-logo.png
+│   ├── person/
+│   │   ├── chandru-banner-img.png
+│   │   └── chandru-banner-img-2.png
+│   ├── project-featured/
+│   │   ├── ai-powered-software-development-company.jpg
+│   │   └── archerreview-home.png
+│   ├── resume/Chandrasekaran-frontend-eng.pdf
+│   ├── site.webmanifest
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
+├── src/
+│   ├── app/
+│   ├── components/
+│   ├── config/
+│   ├── content/
+│   ├── features/
+│   ├── hooks/
+│   ├── lib/
+│   ├── store/
+│   └── types/
+├── .env.example
+├── .gitignore
+├── .prettierrc
+├── AGENTS.md
+├── commitlint.config.mjs
+├── components.json
+├── eslint.config.mjs
+├── next.config.ts
+├── package.json
+├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
+├── settings.json
+├── tsconfig.json
+└── README.md
+```
+
+### `src/` file inventory
+
+```text
+src/
+├── app/
+│   ├── api/contact/route.ts
+│   ├── BelowFoldSections.tsx
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── opengraph-image.tsx
+│   ├── page.tsx
+│   ├── robots.ts
+│   └── sitemap.ts
+├── components/
+│   ├── layout/
+│   │   ├── container.tsx
+│   │   ├── CtaBanner.tsx
+│   │   ├── footer.tsx
+│   │   ├── MobileNavSheet.tsx
+│   │   ├── MobileScheduleButton.tsx
+│   │   ├── navbar.tsx
+│   │   ├── PageBackground.tsx
+│   │   ├── SkipToContent.tsx
+│   │   └── section.tsx
+│   ├── motion/
+│   │   ├── magnetic.tsx
+│   │   ├── marquee.tsx
+│   │   ├── parallax.tsx
+│   │   ├── reveal.tsx
+│   │   ├── SmoothScrollProvider.tsx
+│   │   ├── stagger.tsx
+│   │   ├── TextReveal.tsx
+│   │   └── index.ts
+│   ├── ui-custom/
+│   │   ├── BrandIcons.tsx
+│   │   └── GlassCard.tsx
+│   ├── ui/
+│   │   ├── badge.tsx
+│   │   ├── button.tsx
+│   │   ├── card.tsx
+│   │   ├── dialog.tsx
+│   │   ├── input.tsx
+│   │   ├── label.tsx
+│   │   ├── sheet.tsx
+│   │   ├── tabs.tsx
+│   │   ├── textarea.tsx
+│   │   └── tooltip.tsx
+│   ├── ThemeProvider.tsx
+│   └── ThemeToggle.tsx
+├── config/
+│   ├── seo/
+│   │   ├── metadata.ts
+│   │   ├── person-json-ld.ts
+│   │   ├── site.ts
+│   │   └── viewport.ts
+│   └── env.ts
+├── content/
+│   ├── achievements.ts
+│   ├── cta.ts
+│   ├── education.ts
+│   ├── experience.ts
+│   ├── navigation.ts
+│   ├── profile.ts
+│   ├── projects.ts
+│   ├── skills.ts
+│   └── index.ts
+├── features/
+│   ├── about/
+│   │   ├── components/AboutSection.tsx
+│   │   └── index.ts
+│   ├── achievements/
+│   │   ├── components/AchievementCard.tsx
+│   │   ├── components/AchievementsSection.tsx
+│   │   ├── components/CertificateCard.tsx
+│   │   ├── components/CountUp.tsx
+│   │   ├── components/MetricCard.tsx
+│   │   └── index.ts
+│   ├── contact/
+│   │   ├── components/ContactForm.tsx
+│   │   ├── components/ContactSection.tsx
+│   │   ├── hooks/useContactForm.ts
+│   │   ├── index.ts
+│   │   ├── schema.ts
+│   │   └── types.ts
+│   ├── education/
+│   │   ├── components/EducationSection.tsx
+│   │   └── index.ts
+│   ├── experience/
+│   │   ├── components/ExperienceSection.tsx
+│   │   ├── components/TimelineItem.tsx
+│   │   └── index.ts
+│   ├── hero/
+│   │   ├── components/
+│   │   │   ├── banner-with-orbiting-icons/BannerWithOrbitingIcons.tsx
+│   │   │   ├── hero-background/HeroBackground.tsx
+│   │   │   ├── hero-content/HeroContent.tsx
+│   │   │   ├── orbiting-icon/OrbitingIcon.tsx
+│   │   │   ├── scroll-indicator/ScrollIndicator.tsx
+│   │   │   ├── stats-cards/StatsCards.tsx
+│   │   │   └── HeroSection.tsx
+│   │   ├── constants/tech-icons.ts
+│   │   └── index.ts
+│   ├── projects/
+│   │   ├── components/ProjectCard.tsx
+│   │   ├── components/ProjectsSection.tsx
+│   │   └── index.ts
+│   ├── scheduler/
+│   │   ├── components/SchedulerDialog.tsx
+│   │   └── index.ts
+│   └── skills/
+│       ├── components/SkillsSection.tsx
+│       ├── constants/skill-icons.ts
+│       └── index.ts
+├── hooks/
+│   ├── use-media-query.ts
+│   └── use-reduced-motion-preference.ts
+├── lib/
+│   ├── contact.ts
+│   └── utils.ts
+├── store/
+│   ├── providers.tsx
+│   ├── hooks.ts
+│   ├── store.ts
+│   └── ui-slice.ts
+└── types/
+    ├── achievements.ts
+    ├── experience.ts
+    ├── index.ts
+    └── project.ts
+```
+
+## What belongs where
+
+### App Router: `src/app/`
+
+App Router files are responsible for routing and composing the site, not owning feature internals.
+`page.tsx` composes the home page; `layout.tsx` provides the shared shell; `BelowFoldSections.tsx`
+keeps lower-page feature sections dynamically imported. The contact route is the server boundary for
+form submission.
+
+### Feature folders: `src/features/`
+
+Each feature owns its components and feature-specific behavior. Its `index.ts` exposes the public
+component(s) to the rest of the app. Examples:
+
+- `hero/`: hero composition, background, profile content, stats, icons, and scroll indicator.
+- `skills/`: core technology marquee, skill groups, and skill icon mapping.
+- `experience/`: experience section and reusable timeline item.
+- `projects/`: project list and project card.
+- `achievements/`: achievement section, metrics, count-up, and certificates.
+- `contact/`: contact section, form, validation schema, form hook, and submission-state type.
+- `scheduler/`: interview scheduler dialog.
+
+Do not create a new feature folder for a component that is genuinely shared site-wide; place shared
+UI in `src/components/`.
+
+### Shared components: `src/components/`
+
+- `layout/`: site shell components such as navbar, footer, CTA, skip link, and layout wrappers.
+- `motion/`: reusable Motion/scroll primitives. `index.ts` is their barrel export.
+- `ui/`: reusable base controls such as buttons, inputs, dialogs, and sheets.
+- `ui-custom/`: portfolio-specific UI. `GlassCard.tsx` centralizes the glass surface styling.
+- `ThemeProvider.tsx` and `ThemeToggle.tsx`: theme integration and user control.
+
+### Static content: `src/content/`
+
+This is the source of truth for profile, projects, experience, education, skills, achievements,
+navigation, and CTA text. Components render this data; they should not duplicate personal facts or
+invent portfolio claims. `index.ts` re-exports the content modules.
+
+Static images and documents belong under `public/`. Reference them from components with root-relative
+URLs such as `/person/chandru-banner-img.png`, not `/public/person/chandru-banner-img.png`.
+
+The profile's displayed skill groups are in `src/content/skills.ts`: Frontend, Data Fetching & API,
+State Management & Testing, Architecture & Development, Performance & SEO, Accessibility, Tools &
+Platforms, and Backend & AI. The Core Tech marquee uses the separate `coreTech` list. Icon mappings
+are feature-owned: `src/features/skills/constants/skill-icons.ts` and
+`src/features/hero/constants/tech-icons.ts`.
+
+These are the owner's portfolio skills, not a list of installed packages. For example, Vitest and
+React Testing Library appear in the profile content, but this repository currently has no test
+runner configured.
+
+### Types: `src/types/` and feature-owned types
+
+- `Experience` in `src/types/experience.ts` describes company, role, dates, location, logo,
+  description, responsibilities, and optional achievements/technologies.
+- `Project` in `src/types/project.ts` describes the slug, title, `Internal`/`Client` type, role, URL,
+  optional description/image, technology list, and featured flag.
+- `src/types/achievements.ts` defines `AchievementMetricBase`, the `AchievementMetric` union
+  (`from`/`to` or a single `value`), and `AchievementCertificate` (`title` and `issuer`). It also
+  holds `AchievementCountUpProps`, `AchievementMetricCardProps`,
+  `AchievementCertificateCardProps`, and `AchievementCardProps`.
+- `src/types/index.ts` is the shared types barrel.
+- `src/features/contact/schema.ts` owns `ContactFormData` via `z.infer`; the schema is the source of
+  truth for `name`, `email`, `subject`, `message`, and the optional `website` honeypot field.
+- `src/features/contact/types.ts` owns the `idle | success | error` union
+  `ContactFormSubmissionState`.
+- `src/content/profile.ts` derives `Profile` from the profile constant.
+- `src/config/env.ts` derives `Env` from the Zod environment schema.
+- `src/store/store.ts` derives `AppStore`, `RootState`, and `AppDispatch` from the configured store.
+- `src/store/ui-slice.ts` owns `UiState`; `src/store/store.ts` keeps the internal root reducer shape.
+- `SkillGroup` (`title`, `items`) and `NavigationLink` (`id`, `label`, `href`) are defined next to
+  their content data in `src/content/skills.ts` and `src/content/navigation.ts`.
+- `SkillIcon` and `TechIcon` describe feature-owned icon lookup entries.
+- Component-only props stay beside their components: examples include `GlassCardProps`,
+  `ProjectCardProps`, `TimelineItemProps`, and `MarqueeProps`/`MarqueeDirection`.
+
+Use `import type` for type-only imports. Do not move every local prop type into a global types folder.
+
+### Shared utilities, configuration, and state
+
+- `src/lib/utils.ts`: class-name helper `cn()`.
+- `src/lib/contact.ts`: interview email link construction.
+- `src/config/env.ts`: validated environment variables.
+- `src/config/seo/`: site identity, metadata, viewport, and Person JSON-LD.
+- `src/store/ui-slice.ts`: UI-only state (`mobileNavOpen`, `schedulerOpen`, `activeSection`).
+- `src/store/hooks.ts`: typed Redux hooks.
+- `src/store/providers.tsx`: creates and provides the Redux store.
+
+Static content does not belong in Redux.
+
+## Styling, themes, motion, and accessibility
+
+- Use Tailwind utilities and semantic theme tokens. `src/app/globals.css` defines the shared theme
+  variables and base styles; avoid adding separate CSS files or CSS modules.
+- `ThemeProvider` uses class-based `next-themes` with system theme support. Components should remain
+  usable in both light and dark themes.
+- Reuse `GlassCard` rather than copying its glass styles into another component.
+- Use `cn()` to combine classes and `cva` when a component genuinely has variants.
+- Reuse Motion primitives (`Reveal`, `Stagger`, `Parallax`, `Magnetic`, `Marquee`, `TextReveal`) before
+  adding custom animation. Respect reduced-motion settings and avoid layout-changing animation.
+- Marquee loops repeat a segment; both copies must have matching content and spacing so the measured
+  loop width matches and the animation does not jump.
+- Use semantic HTML, accessible names, keyboard support, visible focus states, and appropriate
+  reduced-motion behavior.
+
+## Types of GitHub Copilot skills
+
+The project has two groups of skills under `.github/skills/`:
+
+| Skill                                | Purpose                                                                   |
+| ------------------------------------ | ------------------------------------------------------------------------- |
+| `01-foundation`                      | Initial theme, shared glass card, background, fonts, and tokens           |
+| `02-motion-primitives`               | Initial reusable Motion and Lenis primitives                              |
+| `03-layout`                          | Initial navbar, footer, mobile navigation, and UI store                   |
+| `04-hero-about`                      | Initial Hero and About sections                                           |
+| `05-skills-experience`               | Initial Skills and Experience sections                                    |
+| `06-projects-education-achievements` | Initial Projects, Education, and Achievements sections                    |
+| `07-scheduler-contact`               | Initial scheduler, contact, and interview CTA                             |
+| `08-seo-a11y-perf`                   | SEO, accessibility, and performance work                                  |
+| `09-final-polish`                    | Initial final polish and project checks                                   |
+| `10-feature-development`             | Ongoing feature changes and the implemented architecture/naming reference |
+
+Skills `01`–`09` preserve the original staged build plan. For an existing feature change, use
+`10-feature-development` and inspect the current code instead of rerunning old setup prompts. For a
+new similar portfolio, use `10-feature-development` for architecture and `01`–`09` for the initial
+build sequence. `.github/copilot-instructions.md` contains project-wide instructions.
+
+Example request:
+
+> Use the portfolio feature-development skill to add a certifications section. Follow the project
+> architecture, put provided facts in `src/content`, preserve the current design, and run the
+> required checks.
+
+## Adding or changing a feature
+
+1. Read `.github/copilot-instructions.md` and `.github/skills/10-feature-development/SKILL.md`.
+2. Inspect the nearest existing feature, its barrel, content data, shared UI, and current git changes.
+3. Decide ownership: feature UI/behavior under `src/features`, reusable UI under `src/components`,
+   static facts under `src/content`, shared domain models under `src/types`.
+4. Keep component files focused, use named arrow exports, and add `"use client"` only when browser
+   behavior or client state requires it.
+5. Preserve the existing visual design unless the request explicitly asks for a visual change.
+6. Run `pnpm lint` and `pnpm typecheck`; run `pnpm build` when routes, server logic, env handling, or
+   Next.js configuration changes.
+7. Review the final diff for unrelated edits. Do not commit or push unless asked.
+
+When changing a Next.js API, first read its matching guide from
+`node_modules/next/dist/docs/`; this repository uses Next.js 16.
