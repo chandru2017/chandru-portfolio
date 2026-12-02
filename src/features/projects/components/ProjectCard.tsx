@@ -4,9 +4,9 @@ import Image from 'next/image';
 import { ExternalLink } from 'lucide-react';
 import { motion } from 'motion/react';
 import { GlassCard } from '@/components/ui-custom/GlassCard';
-import type { Project } from '@/content/projects';
 import { useReducedMotionPreference } from '@/hooks/use-reduced-motion-preference';
 import { cn } from '@/lib/utils';
+import type { Project } from '@/types';
 
 interface ProjectCardProps {
     project: Project;

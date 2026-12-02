@@ -3,8 +3,8 @@
 import { CheckCircle2 } from 'lucide-react';
 import Image from 'next/image';
 import { GlassCard } from '@/components/ui-custom/GlassCard';
-import type { Experience } from '@/content/experience';
 import { cn } from '@/lib/utils';
+import type { Experience } from '@/types';
 
 interface TimelineItemProps {
     item: Experience;

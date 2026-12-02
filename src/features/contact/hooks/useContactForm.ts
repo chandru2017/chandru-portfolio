@@ -48,10 +48,6 @@ export const useContactForm = () => {
     };
 
     const submitContactForm = async (data: ContactFormData): Promise<boolean> => {
-        if (data.website) {
-            return false;
-        }
-
         if (statusResetTimerRef.current !== null) {
             clearTimeout(statusResetTimerRef.current);
             statusResetTimerRef.current = null;
@@ -71,6 +67,7 @@ export const useContactForm = () => {
                     email: data.email,
                     subject: data.subject,
                     message: data.message,
+                    website: data.website,
                 }),
             });
 

@@ -1,15 +1,4 @@
-export interface Experience {
-    company: string;
-    location: string;
-    role: string;
-    start: string;
-    end: string; // 'Present' for current role
-    logo: string; // 'Present' for current company logo
-    description: string;
-    responsibilities: readonly string[];
-    achievements?: readonly string[];
-    tech?: readonly string[];
-}
+import type { Experience } from '@/types';
 
 export const experience: readonly Experience[] = [
     {

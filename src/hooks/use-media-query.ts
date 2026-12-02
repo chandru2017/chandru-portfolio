@@ -1,20 +1,23 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
+
+const getServerSnapshot = () => false;
 
 /**
  * Reads a media query with a deterministic server snapshot.
  */
-export function useMediaQuery(query: string) {
-    const subscribe = (onChange: () => void) => {
-        const mediaQuery = window.matchMedia(query);
-        mediaQuery.addEventListener('change', onChange);
-        return () => mediaQuery.removeEventListener('change', onChange);
-    };
+export const useMediaQuery = (query: string) => {
+    const subscribe = useCallback(
+        (onChange: () => void) => {
+            const mediaQuery = window.matchMedia(query);
+            mediaQuery.addEventListener('change', onChange);
+            return () => mediaQuery.removeEventListener('change', onChange);
+        },
+        [query],
+    );
 
-    const getSnapshot = () => window.matchMedia(query).matches;
-
-    const getServerSnapshot = () => false;
+    const getSnapshot = useCallback(() => window.matchMedia(query).matches, [query]);
 
     return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-}
+};

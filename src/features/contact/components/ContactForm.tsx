@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/Label';
 import { useContactForm } from '@/features/contact/hooks/useContactForm';
 import { contactSchema, type ContactFormData } from '@/features/contact/schema';
 
-export function ContactForm() {
+export const ContactForm = () => {
     const { errorMessage, submitContactForm, submitState } = useContactForm();
 
     const {
@@ -204,4 +204,4 @@ export function ContactForm() {
             </div>
         </form>
     );
-}
+};

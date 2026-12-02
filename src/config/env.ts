@@ -6,6 +6,9 @@ const envSchema = z.object({
         .url('NEXT_PUBLIC_SCHEDULER_URL must be a valid URL')
         .optional()
         .default('https://cal.com'),
+    RESEND_API_KEY: z.string().min(1).optional(),
+    EMAIL_FROM: z.string().min(1).optional(),
+    EMAIL_TO: z.string().email().optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);

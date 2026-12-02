@@ -23,28 +23,15 @@ export interface ParallaxProps {
 /**
  * Applies a subtle transform as the element travels through the viewport.
  */
-export function Parallax({
-    children,
-    axis = 'y',
-    distance = 24,
-    className,
-}: ParallaxProps) {
+export const Parallax = ({ children, axis = 'y', distance = 24, className }: ParallaxProps) => {
     const ref = useRef<HTMLDivElement>(null);
     const reduceMotion = useReducedMotionPreference();
     const { scrollYProgress } = useScroll({
         target: ref,
         offset: ['start end', 'end start'],
     });
-    const x = useTransform(
-        scrollYProgress,
-        [0, 1],
-        [reduceMotion ? 0 : -distance, reduceMotion ? 0 : distance],
-    );
-    const y = useTransform(
-        scrollYProgress,
-        [0, 1],
-        [reduceMotion ? 0 : -distance, reduceMotion ? 0 : distance],
-    );
+    const x = useTransform(scrollYProgress, [0, 1], [reduceMotion ? 0 : -distance, reduceMotion ? 0 : distance]);
+    const y = useTransform(scrollYProgress, [0, 1], [reduceMotion ? 0 : -distance, reduceMotion ? 0 : distance]);
 
     return (
         <motion.div
@@ -55,4 +42,4 @@ export function Parallax({
             {children}
         </motion.div>
     );
-}
+};

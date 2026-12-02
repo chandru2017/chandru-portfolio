@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { navigationLinks, profile } from '@/content';
+import Link from 'next/link';
 
 const socialLinks = [
     { label: 'GitHub', href: profile.social.github },
@@ -12,13 +13,14 @@ export const Footer = () => (
         <Container>
             <div className="grid gap-12 py-14 md:grid-cols-12 md:gap-8 md:py-16">
                 <div className="md:col-span-5">
-                    <a
+                    <Link
                         href="#main-content"
-                        className="text-foreground focus-visible:ring-ring inline-flex rounded-sm text-5xl font-semibold tracking-tight focus-visible:ring-2 focus-visible:outline-none sm:text-6xl"
+                        className="text-foreground focus-visible:ring-ring inline-flex min-w-0 items-center gap-2 text-2xl font-semibold tracking-tight focus-visible:ring-2 focus-visible:outline-none"
                     >
-                        {profile.name}
-                    </a>
-                    <p className="text-foreground mt-5 text-lg leading-7 font-medium">{profile.headline}</p>
+                        <span className="truncate">{profile.firstName}</span>
+                        <span className="text-cyan-400 drop-shadow-lg">{profile.lastName}</span>
+                    </Link>
+                    <p className="text-foreground mt-3 text-lg leading-7 font-medium">{profile.headline}</p>
                     <p className="text-muted-foreground mt-3 max-w-md text-sm leading-6">{profile.tagline}</p>
                 </div>
 

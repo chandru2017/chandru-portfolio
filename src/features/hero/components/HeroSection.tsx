@@ -8,7 +8,7 @@ import { BannerWithOrbitingIcons } from '@/features/hero/components/banner-with-
 import { StatsCards } from '@/features/hero/components/stats-cards/StatsCards';
 import { ScrollIndicator } from '@/features/hero/components/scroll-indicator/ScrollIndicator';
 
-export function HeroSection() {
+export const HeroSection = () => {
     const reduceMotion = useReducedMotion();
 
     return (
@@ -35,4 +35,4 @@ export function HeroSection() {
             </div>
         </section>
     );
-}
+};

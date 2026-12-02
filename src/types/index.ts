@@ -7,3 +7,5 @@ export type {
     AchievementMetricBase,
     AchievementMetricCardProps,
 } from './achievements';
+export type { Experience } from './experience';
+export type { Project } from './project';

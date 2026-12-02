@@ -7,7 +7,7 @@ import { GlassCard } from '@/components/ui-custom/GlassCard';
 import { ContactForm } from './ContactForm';
 import { Stagger } from '@/components/motion';
 
-export function ContactSection() {
+export const ContactSection = () => {
     return (
         <section
             id="contact"
@@ -142,4 +142,4 @@ export function ContactSection() {
             </div>
         </section>
     );
-}
+};

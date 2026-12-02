@@ -9,7 +9,7 @@ import { useMediaQuery } from '@/hooks/use-media-query';
  * Optimized for mobile: reduces blur intensity and disables animation on small screens.
  * Respects reduced motion preference.
  */
-export function PageBackground() {
+export const PageBackground = () => {
     const reduceMotion = useReducedMotionPreference();
     const isMobile = useMediaQuery('(max-width: 768px)');
 
@@ -33,4 +33,4 @@ export function PageBackground() {
             />
         </div>
     );
-}
+};
