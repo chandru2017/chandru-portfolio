@@ -6,7 +6,7 @@ export const experience: readonly Experience[] = [
         location: 'Coimbatore, Tamil Nadu',
         role: 'Senior Frontend Engineer and Frontend Lead',
         start: 'Sep 2017',
-        end: 'Present',
+        end: 'Oct 2026',
         logo: '/logos/tartlabs-logo.png',
         description:
             'An AI-driven software development company specializing in enterprise-grade platforms, SaaS, and digital transformation solutions.',

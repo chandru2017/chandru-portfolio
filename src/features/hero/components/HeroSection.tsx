@@ -30,7 +30,7 @@ export const HeroSection = () => {
             </div>
 
             {/* Right side: banner image with orbiting tech icons - positioned at bottom-right */}
-            <div className="relative mx-auto w-full max-w-7xl">
+            <div className="relative mx-auto hidden w-full max-w-7xl lg:block">
                 <BannerWithOrbitingIcons reduceMotion={reduceMotion} />
             </div>
         </section>

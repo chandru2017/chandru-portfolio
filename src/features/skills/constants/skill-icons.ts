@@ -46,7 +46,11 @@ export const SKILL_ICONS: readonly SkillIcon[] = [
     { name: 'Git', icon: 'bxl:git', className: 'border-orange-500/50 bg-orange-500/15 text-orange-400' },
     { name: 'GitHub', icon: 'akar-icons:github-fill', className: 'border-slate-700/50 bg-slate-800/15 text-slate-300' },
     { name: 'GitLab', icon: 'devicon:gitlab', className: 'border-orange-900/50 bg-orange-900/15 text-orange-400' },
-    { name: 'CI/CD', icon: 'logos:github-actions', className: 'border-yellow-400/50 bg-yellow-500/15 text-yellow-300' },
+    {
+        name: 'CI/CD',
+        icon: 'kineticons:github-actions-logo-duotone',
+        className: 'border-yellow-400/50 bg-yellow-500/15 text-yellow-300',
+    },
     { name: 'Vercel', icon: 'logos:vercel-icon', className: 'border-slate-800/50 bg-slate-800/15 text-slate-300' },
 ] as const;
 

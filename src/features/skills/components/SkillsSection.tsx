@@ -45,7 +45,11 @@ export const SkillsSection = () => {
 
                 <Stagger className="mt-16" delay={0.3}>
                     <h3 className="text-primary mb-4 text-sm font-semibold tracking-widest uppercase">Core tech</h3>
-                    <Marquee label="Core technologies" duration={30} className="overflow-hidden">
+                    <Marquee
+                        label="Core technologies"
+                        duration={30}
+                        className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
+                    >
                         {coreTech.map((tech) => {
                             const icon = getSkillIcon(tech);
                             return (

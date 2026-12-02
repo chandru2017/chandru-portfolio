@@ -5,6 +5,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { useIsHydrated, useReducedMotionPreference } from '@/hooks/use-reduced-motion-preference';
 
+const marqueeContentClassName = 'flex shrink-0 items-center gap-6 pr-8';
+
 /** Direction in which the marquee travels. */
 export type MarqueeDirection = 'left' | 'right';
 
@@ -87,11 +89,11 @@ export const Marquee = ({ children, label, direction = 'left', duration = 24, cl
             className={cn(motionEnabled ? 'overflow-hidden' : 'overflow-x-auto', className)}
         >
             <motion.div style={{ x }} className="flex w-max">
-                <div ref={contentRef} className="flex shrink-0 items-center gap-6 pr-8">
+                <div ref={contentRef} className={marqueeContentClassName}>
                     {children}
                 </div>
                 {motionEnabled && (
-                    <div aria-hidden="true" inert className="flex shrink-0 items-center gap-8 pr-8">
+                    <div aria-hidden="true" inert className={marqueeContentClassName}>
                         {children}
                     </div>
                 )}
